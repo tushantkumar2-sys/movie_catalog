@@ -1,0 +1,127 @@
+:root{
+  --bg0:#05060a;
+  --bg1:#070a12;
+  --panel: rgba(255,255,255,.06);
+  --panel2: rgba(255,255,255,.09);
+  --text:#e9eefc;
+  --muted: rgba(233,238,252,.72);
+  --stroke: rgba(255,255,255,.14);
+  --brand:#e50914; /* netflix-ish red, kept subtle */
+  --brand2:#7c3aed;
+  --shadow: 0 18px 60px rgba(0,0,0,.55);
+}
+
+*{box-sizing:border-box}
+
+html,body{height:100%}
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  background:
+    radial-gradient(900px 500px at 10% 10%, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(800px 400px at 90% 10%, rgba(229,9,20,.20), transparent 55%),
+    radial-gradient(700px 450px at 60% 90%, rgba(59,130,246,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.appRoot{min-height:100vh; display:flex; flex-direction:column;}
+
+.page{flex:1}
+
+.hero{
+  position:relative;
+  min-height: 360px;
+  padding: 56px 20px;
+  overflow:hidden;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:-40px;
+  background-image: url('/hero-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(0px) saturate(1.1);
+  opacity:.85;
+  transform: scale(1.03);
+}
+
+.heroOverlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(0,0,0,.78), rgba(0,0,0,.25) 55%, rgba(0,0,0,.68));
+}
+
+.heroContent{
+  position:relative;
+  max-width:1100px;
+  margin:0 auto;
+  text-align:left;
+}
+
+.heroTitle{
+  margin:0;
+  font-size: clamp(34px, 4vw, 54px);
+  letter-spacing:.2px;
+  font-weight: 900;
+  text-shadow: 0 10px 45px rgba(0,0,0,.55);
+  animation: fadeUp .9s ease both;
+}
+
+.heroSubtitle{
+  margin: 14px 0 0;
+  max-width: 680px;
+  color: var(--muted);
+  line-height:1.6;
+  font-size: 15.5px;
+  animation: fadeUp 1s ease both;
+  animation-delay:.08s;
+}
+
+.heroBadges{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; animation: fadeUp 1.05s ease both; animation-delay:.14s;}
+.pill{
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.85);
+  font-size: 12.5px;
+  backdrop-filter: blur(10px);
+}
+
+.welcome{max-width:1100px; margin: 26px auto 0; padding: 0 20px;}
+.welcomeHeading{margin:0; font-size: 22px; letter-spacing:.2px;}
+.welcomeDesc{margin:10px 0 0; color: var(--muted); line-height:1.6}
+
+.gridSection{max-width:1100px; margin: 18px auto 60px; padding: 0 20px;}
+
+.movieGrid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 1000px){
+  .movieGrid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+
+@media (max-width: 560px){
+  .movieGrid{grid-template-columns: repeat(1, minmax(0, 1fr));}
+  .hero{padding-top: 40px;}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform: translateY(10px)}
+  to{opacity:1; transform: translateY(0)}
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important}
+}
+
