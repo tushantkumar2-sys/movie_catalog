@@ -43,11 +43,11 @@ body{
   content:"";
   position:absolute;
   inset:-40px;
-  background-image: url('/hero-banner.jpg');
+  background-image: url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80');
   background-size: cover;
   background-position: center;
-  filter: blur(0px) saturate(1.1);
-  opacity:.85;
+  filter: blur(2px) saturate(1.1);
+  opacity:.65;
   transform: scale(1.03);
 }
 
@@ -124,4 +124,5 @@ body{
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important}
 }
+
 
